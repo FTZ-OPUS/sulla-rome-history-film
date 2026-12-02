@@ -1,0 +1,114 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"><link rel="icon" href="data:,">
+<style>
+html, body {
+  margin: 0; padding: 0; background: #04060a;
+  overflow: hidden; width: 1920px; height: 1080px;
+}
+#c { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+#ov {
+  position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+  pointer-events: none;
+  font-family: "Noto Serif CJK SC", "Songti SC", "STSong", serif;
+  color: #f3e6c4;
+}
+.lab {
+  position: absolute; transform: translate(-50%, -100%); white-space: nowrap;
+  font-family: "Noto Sans CJK SC", "PingFang SC", sans-serif;
+  font-size: 22px; font-weight: 600; letter-spacing: 3px; color: #f4ead5;
+  text-shadow: 0 0 8px #000, 0 0 16px #000, 0 2px 4px #000;
+  padding-bottom: 14px;
+}
+.lab::after {
+  content: ""; position: absolute; left: 50%; bottom: 2px; width: 1.5px; height: 10px;
+  background: linear-gradient(#f4ead5bb, transparent);
+}
+.badge {
+  position: absolute; transform: translate(-50%, -50%); white-space: nowrap;
+  background: rgba(8, 10, 14, 0.86);
+  border: 1px solid rgba(235, 195, 110, 0.65);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.88);
+  padding: 8px 20px; border-radius: 4px;
+  font-family: "Noto Sans CJK SC", "PingFang SC", sans-serif;
+  font-size: 23px; font-weight: 600; letter-spacing: 3px; color: #fbe9c2;
+}
+.badge.red { border-color: rgba(255, 95, 75, 0.75); color: #ffc2b8; }
+.badge.gold { border-color: rgba(255, 208, 102, 0.88); color: #ffe29a; }
+.pin {
+  position: absolute; transform: translate(-50%, -100%);
+  width: 78px; height: 92px; pointer-events: none;
+}
+.pin .pname {
+  position: absolute; top: -28px; left: 50%; transform: translateX(-50%);
+  background: rgba(8, 9, 12, 0.90); border: 1px solid rgba(235, 196, 112, 0.72);
+  padding: 2px 12px; border-radius: 3px; white-space: nowrap;
+  font-family: "Noto Sans CJK SC", "PingFang SC", sans-serif;
+  font-size: 17px; font-weight: 700; letter-spacing: 2px; color: #fff3d6;
+  box-shadow: 0 2px 10px #000;
+}
+.pin.enemy .pname { border-color: rgba(239, 83, 63, 0.75); color: #ffd4cc; }
+.pin .ring {
+  position: relative; width: 72px; height: 72px; margin: 0 auto; border-radius: 50%;
+  border: 3px solid #e7c16c; box-shadow: 0 0 18px rgba(0,0,0,0.95), 0 0 14px rgba(255,190,70,0.45);
+  overflow: hidden; background: #121418;
+}
+.pin.enemy .ring { border-color: #ef533f; box-shadow: 0 0 18px rgba(0,0,0,0.95), 0 0 14px rgba(240,70,50,0.5); }
+.pin .ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pin .ploc {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.90));
+  text-align: center; font-family: "Noto Sans CJK SC", "PingFang SC", sans-serif;
+  font-size: 13px; font-weight: 600; color: #f6e7c8; padding: 6px 0 3px;
+}
+.pin .tip {
+  width: 0; height: 0; margin: -1px auto 0;
+  border-left: 8px solid transparent; border-right: 8px solid transparent;
+  border-top: 11px solid #e7c16c;
+}
+.pin.enemy .tip { border-top-color: #ef533f; }
+.cap {
+  position: absolute; top: 54px; left: 0; width: 1920px; text-align: center; opacity: 0;
+}
+.cap .yr {
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.80), transparent 72%);
+  padding: 6px 32px; font-weight: 700; font-size: 27px; letter-spacing: 15px;
+  color: #ecc872; display: inline-flex; align-items: center; gap: 22px;
+  text-shadow: 0 0 16px #000;
+}
+.cap .yr::before, .cap .yr::after {
+  content: ""; width: 96px; height: 1px;
+  background: linear-gradient(90deg, transparent, #ecc872);
+}
+.cap .yr::after { background: linear-gradient(90deg, #ecc872, transparent); }
+.cap .big {
+  font-weight: 900; font-size: 68px; letter-spacing: 12px; margin-top: 10px;
+  color: #fcf3de; text-shadow: 0 4px 24px #000, 0 0 48px rgba(0,0,0,0.92);
+}
+.cap .big.gold { color: #ffd982; text-shadow: 0 3px 0 #6b3f0c, 0 5px 26px #000, 0 0 42px rgba(255,175,45,0.55); }
+.cap .big.red { color: #ffb3a6; text-shadow: 0 4px 24px #000, 0 0 42px rgba(235,50,30,0.55); }
+#flash { position: absolute; inset: 0; background: #fff3d0; opacity: 0; mix-blend-mode: screen; }
+#black { position: absolute; inset: 0; background: #000; opacity: 0; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div id="ov">
+  <div id="labels"></div>
+  <div id="pins"></div>
+  <div id="caps"></div>
+  <div id="flash"></div>
+  <div id="black"></div>
+</div>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./node_modules/three/build/three.module.js",
+    "three/addons/": "./node_modules/three/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="colline.js"></script>
+</body>
+</html>

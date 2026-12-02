@@ -1,0 +1,139 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"><link rel="icon" href="data:,">
+<style>
+html, body {
+  margin: 0; padding: 0; background: #04060a;
+  overflow: hidden; width: 1920px; height: 1080px;
+}
+#c { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+#ov {
+  position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+  pointer-events: none;
+  font-family: "Noto Serif CJK SC", "Songti SC", "STSong", "Hiragino Mincho ProN", serif;
+  color: #f3e6c4;
+}
+.lab {
+  position: absolute; transform: translate(-50%, -100%); white-space: nowrap;
+  font-family: "Noto Sans CJK SC", "PingFang SC", sans-serif;
+  font-size: 21px; font-weight: 600; letter-spacing: 3px; color: #f2e8d2;
+  text-shadow: 0 0 7px #000, 0 0 15px #000, 0 2px 3px #000;
+  padding-bottom: 13px;
+}
+.lab::after {
+  content: ""; position: absolute; left: 50%; bottom: 2px; width: 1.5px; height: 9px;
+  background: linear-gradient(#f2e8d2aa, transparent);
+}
+.lab.region {
+  font-family: "Noto Serif CJK SC", "Songti SC", serif;
+  font-size: 32px; font-weight: 900; letter-spacing: 14px;
+  color: #ffe6aa; text-shadow: 0 3px 16px #000, 0 0 32px rgba(0,0,0,0.92);
+  padding-bottom: 0; transform: translate(-50%, -50%);
+}
+.lab.region::after { display: none; }
+.lab.region.red { color: #ffbfb2; }
+.lab.region.iron { color: #cfe2ff; }
+.lab.region.purple { color: #e8bfff; }
+
+/* 11月18日.mov Signature Metallic Portrait Token */
+.pin {
+  position: absolute; transform: translate(-50%, -100%);
+  width: 82px; height: 96px; pointer-events: none; z-index: 20;
+}
+.pin .pname {
+  position: absolute; top: -29px; left: 50%; transform: translateX(-50%);
+  background: rgba(7, 9, 13, 0.92);
+  border: 1px solid rgba(236, 197, 112, 0.78);
+  padding: 2px 13px; border-radius: 3px; white-space: nowrap;
+  font-family: "Noto Sans CJK SC", "PingFang SC", sans-serif;
+  font-size: 17px; font-weight: 700; letter-spacing: 2px; color: #fff4d8;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.95);
+}
+.pin.enemy .pname { border-color: rgba(242, 90, 68, 0.82); color: #ffd7cf; }
+.pin .ring {
+  position: relative; width: 74px; height: 74px; margin: 0 auto; border-radius: 50%;
+  border: 3px solid #e9c36e;
+  box-shadow: 0 0 20px rgba(0,0,0,0.96), 0 0 16px rgba(255, 192, 72, 0.45), inset 0 0 8px rgba(0,0,0,0.7);
+  overflow: hidden; background: #12151c;
+}
+.pin.enemy .ring {
+  border-color: #ee5540;
+  box-shadow: 0 0 20px rgba(0,0,0,0.96), 0 0 16px rgba(240, 72, 52, 0.50), inset 0 0 8px rgba(0,0,0,0.7);
+}
+.pin .ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pin .ploc {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.92));
+  text-align: center;
+  font-family: "Noto Sans CJK SC", "PingFang SC", sans-serif;
+  font-size: 13px; font-weight: 600; color: #f8ebd0; padding: 7px 0 3px;
+}
+.pin .tip {
+  width: 0; height: 0; margin: -1px auto 0;
+  border-left: 8px solid transparent; border-right: 8px solid transparent;
+  border-top: 11px solid #e9c36e;
+}
+.pin.enemy .tip { border-top-color: #ee5540; }
+
+/* Black-and-Gold Tactical Callout Banner */
+.badge {
+  position: absolute; transform: translate(-50%, -50%); white-space: nowrap;
+  background: rgba(7, 9, 14, 0.86);
+  border: 1px solid rgba(235, 196, 112, 0.68);
+  box-shadow: 0 8px 26px rgba(0,0,0,0.90);
+  padding: 8px 22px; border-radius: 4px; z-index: 25;
+  font-family: "Noto Sans CJK SC", "PingFang SC", sans-serif;
+  font-size: 23px; font-weight: 600; letter-spacing: 3px; color: #fcedc8;
+}
+.badge.red { border-color: rgba(248, 96, 76, 0.78); color: #ffc8be; }
+.badge.gold { border-color: rgba(255, 212, 108, 0.88); color: #ffe5a0; }
+
+/* Chapter Header (Top Safe Zone — never collides with bottom subtitles!) */
+.cap {
+  position: absolute; top: 52px; left: 0; width: 1920px; text-align: center;
+  opacity: 0; z-index: 30;
+}
+.cap .yr {
+  background: radial-gradient(ellipse at center, rgba(0,0,0,0.82), transparent 74%);
+  padding: 6px 34px; font-weight: 700; font-size: 27px; letter-spacing: 16px;
+  color: #ecc872; display: inline-flex; align-items: center; gap: 22px;
+  text-shadow: 0 0 18px #000;
+}
+.cap .yr::before, .cap .yr::after {
+  content: ""; width: 105px; height: 1px;
+  background: linear-gradient(90deg, transparent, #ecc872);
+}
+.cap .yr::after { background: linear-gradient(90deg, #ecc872, transparent); }
+.cap .big {
+  font-weight: 900; font-size: 68px; letter-spacing: 12px; margin-top: 10px;
+  color: #fcf3de; text-shadow: 0 4px 26px #000, 0 0 52px rgba(0,0,0,0.92);
+}
+.cap .big.gold { color: #ffd982; text-shadow: 0 3px 0 #6b3f0c, 0 5px 26px #000, 0 0 44px rgba(255,175,45,0.55); }
+.cap .big.red { color: #ffb5a8; text-shadow: 0 4px 26px #000, 0 0 44px rgba(235,50,30,0.55); }
+
+#flash { position: absolute; inset: 0; background: #fff3d0; opacity: 0; mix-blend-mode: screen; z-index: 40; }
+#black { position: absolute; inset: 0; background: #000; opacity: 0; z-index: 50; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div id="ov">
+  <div id="labels"></div>
+  <div id="pins"></div>
+  <div id="badges"></div>
+  <div id="caps"></div>
+  <div id="flash"></div>
+  <div id="black"></div>
+</div>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./node_modules/three/build/three.module.js",
+    "three/addons/": "./node_modules/three/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="film.js"></script>
+</body>
+</html>

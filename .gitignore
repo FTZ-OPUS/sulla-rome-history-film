@@ -1,0 +1,16 @@
+# GitHub 100 MiB limit excludes the 778 MB master video (can be regenerated locally via run_all.sh)
+01_成品视频/*1080p原片.mp4
+
+# Local machine-generated build & temp directories
+.DS_Store
+**/.DS_Store
+__pycache__/
+**/__pycache__/
+*.pyc
+03_完整可复刻工程/.venv/
+03_完整可复刻工程/frames_map/
+03_完整可复刻工程/frames_panel/
+03_完整可复刻工程/frames_colline/
+03_完整可复刻工程/frames_all/
+03_完整可复刻工程/out/
+*.tmp
